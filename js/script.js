@@ -72,9 +72,18 @@ botaoLimpar.addEventListener('click',(event) => {
 // Atividade 2.2: Tema Claro/Escuro Persistente
 
 const botaoTema = document.querySelector('#btn-tema');
+const temaSalvo = localStorage.getItem('temaPreferido');
+if (temaSalvo === 'claro') {
+  document.body.classList.add('tema-claro');
+}
 botaoTema.addEventListener('click',(event) => {
-  
-})
+  const eTemaClaro = document.body.classList.toggle('tema-claro');
+  if (eTemaClaro) {
+    localStorage.setItem('temaPreferido', 'claro');
+  } else {
+    localStorage.setItem('temaPreferido', 'escuro');
+  }
+});
 
 
 /* ==========================================================================
