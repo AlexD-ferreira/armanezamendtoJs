@@ -105,8 +105,42 @@ botaoTema.addEventListener('click',(event) => {
 
 // Escreva o código do Bloco 3 abaixo:
 
+// Atividade 3.1: Carregando Notas Salvas
 
+const formularioAnotacao = document.querySelector('#form-anotacao');
+const inputAnotacao = document.querySelector('#input-anotacao');
+const listaAnotacoes = document.querySelector('#lista-anotacoes');
+const totalAnotacoes = document.querySelector('#total-anotacoes');
 
+let novaNotas = JSON.parse(localStorage.getItem('minhasNotas'));
+
+if (novaNotas === null) {
+  novaNotas = [];
+}
+
+function renderizarNotas() {
+  listaAnotacoes.textContent = novaNotas;
+  totalAnotacoes.textContent = novaNotas.length;
+}
+
+renderizarNotas();
+
+// Atividade 3.2: Adicionando e Salvando Novas Notas
+
+formularioAnotacao.addEventListener('submit', function(event) {
+  event.preventDefault(); 
+
+   const texto = inputAnotacao.value.trim();
+  
+  if (texto.length > 0) {
+    novaNotas.push(texto);
+    const textoEmString = JSON.stringify(novaNotas);
+    localStorage.setItem('minhasNotas', textoEmString);
+    renderizarNotas();
+    formularioAnotacao.reset();
+  }
+
+});
 
 
 /* ==========================================================================
@@ -120,4 +154,10 @@ botaoTema.addEventListener('click',(event) => {
 
 // Escreva o código do Bloco 4 abaixo:
 
+const botaoLimparNotas = document.querySelector('#btn-limpar-notas')
 
+botaoLimparNotas.addEventListener('click',(event) => {
+  novaNotas = [];
+  localStorage.removeItem('minhasNotas');
+  renderizarNotas();
+})
